@@ -40,7 +40,7 @@ describe('Demo 06 — waitUntil: URL and record polling', () => {
         // In a real UI test you'd navigate first, e.g.:
         //   await browser.url('/lightning/r/Contact/' + contact.Id + '/view');
         // then wait for the address bar to settle on the record page:
-        await browser.url('https://example.com/record/123/view');
+        await browser.url(connector.getLoginURL());
 
         await browser.waitUntil(
             async () => (await browser.getUrl()).includes('/record/'),

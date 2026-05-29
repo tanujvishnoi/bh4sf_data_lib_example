@@ -8,6 +8,12 @@ import { Contact } from '../domain/contact.js';
  *
  * `DataContext` is the workhorse: every record you `insert()` is tracked
  * so a single `destroyAll()` in teardown wipes them all. No leftover data.
+ *
+ * Assertion-wise this shows the Jasmine basics:
+ *   - `toBeTruthy()`                 — Id was assigned
+ *   - `toBe(...)`                    — strict equality on a single field
+ *   - `toEqual(jasmine.objectContaining({...}))` — deep partial-object match
+ *   - `.withContext('...')`          — readable failure messages
  */
 describe('Demo 02 — DataContext: insert, retrieve, update, destroy', () => {
     let connector: Connector;
@@ -30,7 +36,7 @@ describe('Demo 02 — DataContext: insert, retrieve, update, destroy', () => {
             BillingCity: faker.address.city()
         });
 
-        expect(account.Id).toBeTruthy();
+        expect(account.Id).withContext('Account should get an Id after insert').toBeTruthy();
         console.log('Created Account', account.Id, account.Name);
 
         const contact = await data.insert(Contact, {
@@ -41,15 +47,19 @@ describe('Demo 02 — DataContext: insert, retrieve, update, destroy', () => {
         });
 
         expect(contact.Id).toBeTruthy();
-        expect(contact.AccountId).toBe(account.Id);
+        expect(contact.AccountId).withContext('Contact should link to its parent Account').toBe(account.Id);
 
-        // Retrieve a fresh copy from the org.
+        // Retrieve a fresh copy from the org and deep-match the fields we set.
         const reloaded = await data.retrieve(Contact, contact.Id);
-        expect(reloaded.Email).toBe(contact.Email);
+        expect(reloaded).toEqual(jasmine.objectContaining({
+            Id: contact.Id,
+            Email: contact.Email,
+            AccountId: account.Id
+        }));
 
         // Update one field — local object and org are both updated.
         const updated = await data.update(contact, { Title: 'VP of Demos' });
-        expect(updated.Title).toBe('VP of Demos');
+        expect(updated.Title).withContext('update() should reflect the new Title').toBe('VP of Demos');
 
         await browser.url(connector.getViewURL(account));
     });
