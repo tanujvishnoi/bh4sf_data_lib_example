@@ -1,0 +1,35 @@
+{
+  "name": "bh-sf-training-demo",
+  "version": "1.0.0",
+  "description": "Hands-on demo project for Session 4 — How to use bh-sf-test-framework. Non-UI Salesforce CRUD demos running inside a real WebdriverIO + Jasmine + TypeScript shell.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wdio": "wdio run wdio.conf.ts",
+    "wdio:spec": "wdio run wdio.conf.ts --spec",
+    "wdio:01": "wdio run wdio.conf.ts --spec ./specs/01-hello-connector.spec.ts",
+    "wdio:02": "wdio run wdio.conf.ts --spec ./specs/02-data-context-crud.spec.ts",
+    "wdio:03": "wdio run wdio.conf.ts --spec ./specs/03-query-builder.spec.ts",
+    "wdio:04": "wdio run wdio.conf.ts --spec ./specs/04-date-helpers.spec.ts",
+    "wdio:05": "wdio run wdio.conf.ts --spec ./specs/05-suite-vs-test-context.spec.ts",
+    "wdio:06": "wdio run wdio.conf.ts --spec ./specs/06-wait-until.spec.ts"
+  },
+  "engines": {
+    "node": ">= 18.0.0",
+    "npm": ">= 6.5.0"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^7.5.0",
+    "@tsconfig/node20": "^20.1.4",
+    "@types/jasmine": "^5.1.4",
+    "@wdio/cli": "^8.39.1",
+    "@wdio/jasmine-framework": "^8.39.1",
+    "@wdio/local-runner": "^8.39.1",
+    "@wdio/spec-reporter": "^8.39.0",
+    "bh-sf-test-automation": "github:talent-rover/bh-sf-test-automation#v0.7.0",
+    "chromedriver": "^148.0.4",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.2.2",
+    "wdio-chromedriver-service": "^8.1.1"
+  }
+}

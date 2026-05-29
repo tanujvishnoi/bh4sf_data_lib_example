@@ -1,0 +1,20 @@
+{
+  "extends": "@tsconfig/node20/tsconfig.json",
+  "include": [
+    "specs/**/*",
+    "wdio.conf.ts"
+  ],
+  "compilerOptions": {
+    "allowJs": true,
+    "allowImportingTsExtensions": true,
+    "strict": false,
+    "lib": ["esnext", "dom"],
+    "types": [
+      "node",
+      "@types/jasmine",
+      "@wdio/globals/types",
+      "@wdio/jasmine-framework",
+      "bh-sf-test-automation"
+    ]
+  }
+}
